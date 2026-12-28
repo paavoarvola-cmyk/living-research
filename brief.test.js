@@ -30,7 +30,7 @@ test('Review filter applies to existing selections',()=>{
 })
 test('Content and explicit selections restrict the brief',()=>{
   const result=build(pilot,all,{...settings,kind:'Outcome'})
-  assert.deepEqual(result.packet.records.map(r=>r.id),['A02','V02'])
+  assert.deepEqual(result.packet.records.map(r=>r.id),['A02','V02','LY02','MT01','UE01','AJ01','AJ02','DD01','A04'])
   assert(!result.md.includes('scikit-learn'))
   assert(!build(pilot,new Set(['S01']),settings).md.includes('Airbnb'))
 })
@@ -47,10 +47,10 @@ test('The featured outcome is tied to a source and can travel alone',()=>{
   for(const paper of pilot.feature.steps.at(-1).papers) assert(md.includes(paper.url))
 })
 test('Dossier keeps distinct cases separate from individual claims',()=>{
-  const cases=new Set(pilot.records.map(r=>r.caseId))
+  const cases=new Set(pilot.records.filter(r=>!r.comparisonOnly).map(r=>r.caseId))
   assert.equal(all.size,pilot.records.length)
-  assert.equal(cases.size,18)
-  assert(pilot.scope.includes(cases.size+' selected cases, '+all.size+' records'))
+  assert.equal(cases.size,25)
+  assert(pilot.scope.includes(cases.size+' application and adaptation cases plus one comparison case, '+all.size+' records'))
   for (const r of pilot.records) {
     assert(r.caseId && r.attributionStatus && r.attribution && r.limit && r.history.length)
     assert.equal(new URL(r.url).protocol,'https:')
@@ -59,5 +59,20 @@ test('Dossier keeps distinct cases separate from individual claims',()=>{
     assert.equal(packet.records[0].caseId,r.caseId)
     assert.equal(packet.records[0].attributionStatus,r.attributionStatus)
     assert(md.includes(r.url)&&md.includes(r.attribution))
+  }
+})
+test('Mixed findings and metric choices survive filtering and export',()=>{
+  const selected=new Set(['LY01','LY02','MT01','MT02','DD02','A04'])
+  for(const length of ['Compact','Standard','Full evidence']){
+    const {packet,md}=build(pilot,selected,{...settings,length})
+    const record=id=>packet.records.find(r=>r.id===id)
+    assert(record('LY01').signals.includes('negative'))
+    assert(record('LY02').signals.includes('not significant'))
+    assert(record('MT02').comparisonOnly)
+    assert.equal(record('MT01').stage,'production')
+    assert.equal(record('LY02').stage,'live test')
+    assert(record('DD02').signals.includes('other metric'))
+    assert(record('A04').signals.includes('trade-off'))
+    for(const r of packet.records) assert(md.includes(r.claim)&&md.includes(r.limit))
   }
 })

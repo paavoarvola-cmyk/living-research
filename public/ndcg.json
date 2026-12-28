@@ -2,10 +2,10 @@
   "headline": "From Tampere to Airbnb",
   "title": "DCG and nDCG in practice",
   "edition": "Research dossier 01 · DCG & nDCG",
-  "version": "0.4",
+  "version": "0.5",
   "demo": false,
   "summary": "Kalervo Järvelin and Jaana Kekäläinen developed measures that give more credit to useful results near the top of a list. Follow discounted cumulative gain (DCG) and its normalised form (nDCG) from information retrieval research into everyday tools.",
-  "scope": "18 selected cases, 21 records. A case may support several claims. The selection cannot establish global prevalence. Citation assessments apply only to the linked sources.",
+  "scope": "25 application and adaptation cases plus one comparison case, 32 records. Multiple records may describe one system. This purposive selection cannot establish prevalence. Citation labels apply to the linked sources.",
   "records": [
     {
       "id": "A01",
@@ -516,6 +516,318 @@
         }
       ],
       "review": null
+    },
+    {
+      "id": "LY01",
+      "caseId": "line-jobs",
+      "topic": "LINE Part Time Jobs",
+      "kind": "Relevance evaluation",
+      "stage": "offline",
+      "signals": [
+        "negative"
+      ],
+      "title": "Unstable embeddings made both rankings worse",
+      "claim": "With embeddings from models trained on different dates, click nDCG fell from 0.4898 to 0.4777 and conversion nDCG from 0.4601 to 0.4540 compared with the baseline. After stabilisation the scores reached 0.5120 and 0.5017.",
+      "source": "LY Corporation · Embedding stabilization for search re-ranking, Offline evaluation, model comparison table",
+      "url": "https://techblog.lycorp.co.jp/en/techverse2026-62",
+      "limit": "These are offline scores using clicks and conversions as labels. They are not observed conversion rates. The declines describe the unstabilised variant only.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "LY02",
+      "caseId": "line-jobs",
+      "topic": "LINE Part Time Jobs",
+      "kind": "Outcome",
+      "stage": "live test",
+      "signals": [
+        "mixed",
+        "not significant"
+      ],
+      "title": "Service revenue rose while the search result remained inconclusive",
+      "claim": "A test of stabilised embeddings combined with other cold-start measures showed no statistically significant improvement in the search-screen KPI. The team reported a 4.7% rise in its service-wide KPI and 6.5% higher revenue. It evaluated the embeddings offline using click and conversion nDCG.",
+      "source": "LY Corporation · Embedding stabilization for search re-ranking, Offline evaluation and Online evaluation through A/B testing",
+      "url": "https://techblog.lycorp.co.jp/en/techverse2026-62",
+      "limit": "The search result does not establish zero effect. The report gives no significance test for the two service-wide figures. Multiple changes were tested together.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "MT01",
+      "caseId": "meituan-ads",
+      "topic": "Meituan",
+      "kind": "Outcome",
+      "stage": "production",
+      "signals": [
+        "mixed",
+        "trade-off"
+      ],
+      "title": "More clicks but lower ad coverage",
+      "claim": "Meituan used NDCG and click-through rate as supporting measures for search ad relevance. In a limited live test, click-through rate rose 1.0% while coverage fell 1.0%. Human assessment showed NDCG up 2.0 percentage points and the top-five bad-case rate down 2.2 percentage points.",
+      "source": "Meituan (2021) · 预训练技术在美团到店搜索广告中的应用, 线上效果 and 总结与展望",
+      "url": "https://tech.meituan.com/2021/12/02/Application-of-Pre-training-Technology-in-Meituan-Search-Ads.html",
+      "limit": "Meituan describes a deployed filter. The gains relate to limited traffic and manual judgements. The primary relevance measure was Badcase@5. The authors report little change in monetisation efficiency.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "MT02",
+      "caseId": "meituan-coarse",
+      "topic": "Meituan",
+      "kind": "Metric choice",
+      "stage": "method comparison",
+      "signals": [
+        "alternative selected"
+      ],
+      "title": "Why Meituan chose recall for candidate selection",
+      "claim": "For coarse ranking, Meituan treated selecting a set of candidates as the main task. The team considered conventional ranking metrics including NDCG poorly suited to this purpose and chose recall against the final ranker’s top results.",
+      "source": "Meituan (2022) · 美团搜索粗排优化的探索与实践, §5 附录",
+      "url": "https://tech.meituan.com/2022/08/11/Coarse-Ranking-Exploration-Practice.html",
+      "limit": "This is a documented choice of another metric for one stage. It is excluded from counts of DCG-family applications. It is not a failed online experiment or a rejection of nDCG across Meituan.",
+      "attributionStatus": "not_assessed",
+      "attribution": "The appendix discusses NDCG as an alternative. Its reference 6 concerns the chosen recall method.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null,
+      "comparisonOnly": true
+    },
+    {
+      "id": "SP01",
+      "caseId": "spotify-shortcuts",
+      "topic": "Spotify",
+      "kind": "Adoption",
+      "stage": "production",
+      "signals": [
+        "decision support"
+      ],
+      "title": "Spotify compared offline scores with listening before launch",
+      "claim": "Spotify measured NDCG alongside another offline measure and compared the scores with listening from Shortcuts in A/B tests. After more than 1,000 offline experiments and testing dozens of variants online, the team chose a model and launched Shortcuts for all mobile app users.",
+      "source": "Spotify Engineering (2020) · Reach for the Top, Developing a Neural Net for Predicting Shortcuts and What’s Next For Us",
+      "url": "https://engineering.atspotify.com/2020/4/reach-for-the-top-how-spotify-built-shortcuts-in-just-six-months",
+      "limit": "The account links evaluation to a release decision. It supplies neither a correlation coefficient nor an isolated estimate of how much NDCG contributed.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "UE01",
+      "caseId": "uber-eats-graph",
+      "topic": "Uber Eats",
+      "kind": "Outcome",
+      "stage": "production",
+      "signals": [
+        "positive",
+        "unquantified"
+      ],
+      "title": "Offline results supported a live restaurant and dish experiment",
+      "claim": "Uber Eats cites offline results including NDCG, MRR and precision as grounds for advancing a graph-based recommender to a San Francisco A/B test. The team reported higher engagement and click-through rates than with the previous model and describes the production pipeline.",
+      "source": "Uber Engineering · Food Discovery with Uber Eats, Figure 5 and surrounding paragraphs, Data and training pipeline, Future directions",
+      "url": "https://www.uber.com/us/en/blog/uber-eats-graph-learning/",
+      "limit": "The report does not quantify the online lift. Its approximate offline improvement covers several measures and should not be assigned to NDCG alone.",
+      "attributionStatus": "tertiary_link",
+      "attribution": "The NDCG reference links to Wikipedia. No direct foundational citation found in this article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "AJ01",
+      "caseId": "airbnb-journey",
+      "topic": "Airbnb · Guest journey",
+      "kind": "Outcome",
+      "stage": "production",
+      "signals": [
+        "positive"
+      ],
+      "title": "Adding recent listing views to search personalisation",
+      "claim": "Airbnb rolled out guest sequence models in stages. The team reported a 1.48% offline NDCG improvement for the combined long- and short-term sequences. For the short-term stage, it reported 0.55% more uncancelled bookers and 0.82% more uncancelled nights in online tests.",
+      "source": "Airbnb Tech (July 2026) · Personalizing Airbnb search by learning from the guest journey, Three milestones and Results",
+      "url": "https://airbnb.tech/ai-ml/personalizing-airbnb-search-by-learning-from-the-guest-journey/",
+      "limit": "The combined offline comparison and the online rollout stage have different scopes. Bookers are people, distinct from bookings. The figures cannot be added to later experiments.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "AJ02",
+      "caseId": "airbnb-journey",
+      "topic": "Airbnb · Guest journey",
+      "kind": "Outcome",
+      "stage": "production",
+      "signals": [
+        "positive"
+      ],
+      "title": "Refreshing guest preferences during the search session",
+      "claim": "Airbnb replaced daily updates with near-real-time updates. Relative to daily processing it reported a 1.67% offline NDCG improvement. Online tests showed about one third of one percent more uncancelled bookings.",
+      "source": "Airbnb Tech (September 2026) · The guest journey, updated in real time, Results and Conclusion",
+      "url": "https://airbnb.tech/ai-ml/the-guest-journey-updated-in-real-time-extending-airbnbs-sequence-recommender-with-chronon/",
+      "limit": "This is a later intervention in the same personalisation system. The experiment concerns update speed. It does not isolate a causal effect of the evaluation measure.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null,
+      "related": [
+        {
+          "label": "Earlier rollout of the same model family",
+          "url": "https://airbnb.tech/ai-ml/personalizing-airbnb-search-by-learning-from-the-guest-journey/"
+        }
+      ]
+    },
+    {
+      "id": "DD01",
+      "caseId": "doordash-grocery",
+      "topic": "DoorDash · Grocery",
+      "kind": "Outcome",
+      "stage": "production",
+      "signals": [
+        "positive",
+        "unquantified"
+      ],
+      "title": "From restaurant orders to grocery recommendations",
+      "claim": "DoorDash used nDCG@3 among several measures to compare prompts for mapping preferences to grocery categories with an LLM judge. After launching the first carousel, the team reported statistically significant gains in order penetration in both grocery and convenience in early testing.",
+      "source": "DoorDash Engineering (2025) · Using LLMs to infer grocery preferences from DoorDash restaurant orders, Closing the loop with LLM judges and Conclusions",
+      "url": "https://careersatdoordash.com/blog/doordash-llms-for-grocery-preferences-from-restaurant-orders/",
+      "limit": "The source gives no effect size. The prompt evaluation concerns an intermediate component. The outcome concerns the full carousel.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "DD02",
+      "caseId": "doordash-ads",
+      "topic": "DoorDash · Search ads",
+      "kind": "Relevance evaluation",
+      "stage": "live test",
+      "signals": [
+        "other metric"
+      ],
+      "title": "The reported improvement was in precision",
+      "claim": "DoorDash lists NDCG@10 and Precision@2 for evaluating sponsored search relevance. In an online A/B test the new model improved Precision@2 by 5.2% relative to the incumbent production model.",
+      "source": "DoorDash Engineering (2026) · Using small language models to serve more relevant DoorDash search ads, Online evaluation results",
+      "url": "https://careersatdoordash.com/blog/small-language-models-to-serve-more-relevant-doordash-search-ads/",
+      "limit": "The source gives no numerical NDCG change. The 5.2% is a relevance score improvement and cannot be reported as a change in NDCG, purchases or revenue.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct reference to the original Tampere papers found in this engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "A04",
+      "caseId": "airbnb",
+      "topic": "Airbnb",
+      "kind": "Outcome",
+      "stage": "live test",
+      "signals": [
+        "mixed",
+        "trade-off"
+      ],
+      "title": "Stronger penalties also reduced bookings",
+      "claim": "When Airbnb increased the ranking weight on the risk of support needs, the offline DCG measures moved in opposite directions. In online cohorts, higher weights reduced both the number of bookings requiring support and the total number of bookings.",
+      "source": "Airbnb · Predicting Potential Customer Support Needs and Optimizing Search Ranking in a Two-Sided Marketplace, §§4.3–4.4 and Figure 3",
+      "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4",
+      "limit": "These results describe variation across experimental settings. The authors separately report no adverse conversion effect at the selected launch setting. No numerical loss for the other settings is given here.",
+      "attributionStatus": "indirect",
+      "attribution": "Indirect · Airbnb cites Wang et al. (2013) for DCG. Wang et al. cite Järvelin and Kekäläinen (2000, 2002) when introducing nDCG.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked metric role, setting, reported results and limitations. Human assessment pending."
+        }
+      ],
+      "review": null,
+      "related": [
+        {
+          "label": "Wang et al. (2013), introduction, p. 26",
+          "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2000)",
+          "url": "https://researchportal.tuni.fi/en/publications/ir-evaluation-methods-for-retrieving-highly-relevant-documents/"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2002)",
+          "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
+        }
+      ]
     }
   ],
   "feature": {

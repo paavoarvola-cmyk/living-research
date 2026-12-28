@@ -26,7 +26,7 @@ function render() {
   visible = publication.records.filter(r =>
     (!$('topic').value || $('topic').value === r.topic) &&
     (!$('review').value || $('review').value === (r.review?.status ?? 'pending')) &&
-    [r.title,r.topic,r.kind,r.id,r.source,r.limit,r.claim,r.attribution].join(' ').toLowerCase().includes(q))
+    [r.title,r.topic,r.kind,r.id,r.source,r.limit,r.claim,r.attribution,r.stage,...(r.signals??[])].join(' ').toLowerCase().includes(q))
   $('count').textContent = visible.length+' of '+publication.records.length+' records'
   $('all').disabled = !visible.length
   $('list').replaceChildren()
