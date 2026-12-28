@@ -73,11 +73,12 @@ function update() {
   const result=build(publication,chosen,settings)
   packet=result.packet
   const n=packet.records.length
+  $('sample').textContent=chosen.size?'Preview selection ↗':'Preview a sample brief ↗'
   $('selected').textContent=n+(n===1?' record':' records')+' in brief'
   $('feedback').textContent=chosen.size>n?(chosen.size-n)+' excluded by filters.':''
   $('clear').disabled=!chosen.size
   for(const id of ['copy','html','json','md']) $(id).disabled=!n
-  $('preview').textContent=result.md
+  $('preview').textContent=n?result.md:'No records match the selection and filters.'
 }
 $('all').onclick=()=>{visible.forEach(r=>chosen.add(r.id));render()}
 $('clear').onclick=()=>{chosen.clear();render()}
@@ -115,6 +116,7 @@ async function start(){
   publication=p
   document.title=p.title+' · Living Research'
   for(const k of ['edition','title','summary','version']) $(k).textContent=p[k]
+  if(p.headline) $("title").textContent=p.headline
   $('notice').textContent=build(p,chosen,{audience:'Researcher'}).packet.notice
   if(!p.demo) $('notice').className='research'
   if(p.feature){
@@ -124,12 +126,29 @@ async function start(){
       const item=node(step.url?'a':'span',step.label)
       if(step.url && new URL(step.url).protocol==='https:') item.href=step.url
       item.append(node('span',step.caption))
+      for(const paper of step.papers??[]){
+        const link=node('a',paper.label+' ↗')
+        if(new URL(paper.url).protocol==='https:') link.href=paper.url
+        item.append(link)
+      }
       flow.append(item)
     }
     area.hidden=false
   }
   for(const k of new Set(p.records.map(r=>r.kind))) $('kind').add(new Option(k,k))
   $('stats').append(node('b',p.records.length+' records'),node('span',p.records.filter(r=>r.review).length+' human-approved'))
+  const featured=p.records.find(r=>r.id===p.spotlight?.id)
+  if(featured){
+    const box=$('spotlight'), highlight=p.spotlight
+    $('art').style.display='none'
+    box.hidden=false
+    const link=node('a','')
+    link.textContent=featured.topic+' study ↗'
+    link.href=featured.url
+    box.append(node('small',highlight.label),node('strong',highlight.value),
+      node('h3',highlight.caption),node('p',highlight.note),link,
+      node('span',featured.review?'Human-approved':'Pending human review'))
+  }
   for(let i=0;i<24;i++){
     const path=document.createElementNS('http://www.w3.org/2000/svg','path')
     path.setAttribute('d','M 0 '+(37+i*4)+' Q 85 '+(-45+i*6)+' 150 126 Q 215 '+(100-i*6)+' 300 '+(130-i*4))
@@ -139,6 +158,20 @@ async function start(){
   }
   for(const topic of new Set(p.records.map(r=>r.topic))) $('topic').add(new Option(topic,topic))
   for(const id of ['query','topic','review']) $(id).oninput=render
+  if(p.records.length){
+    $('sample').hidden=false
+    $('sample').onclick=()=>{
+      if(!chosen.size){
+        const group=(featured??p.records[0]).topic
+        for(const r of visible) if(r.topic===group) chosen.add(r.id)
+        if(!chosen.size && visible.length) chosen.add(visible[0].id)
+      }
+      render()
+      $('preview').parentElement.open=true
+      $('brief').scrollIntoView()
+      $('preview').parentElement.querySelector('summary').focus({preventScroll:true})
+    }
+  }
   render()
 }
 $('brief').hidden=true

@@ -7,11 +7,12 @@
 <header><div class="wrap bar"><strong><i>✳</i> Living Research</strong><nav><select id="project" aria-label="Research project"></select><a href="#evidence">Evidence</a><a href="#brief">Build a brief ↘</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
-<div><small id="edition"></small><h1 id="title">Living Research</h1><p id="summary" role="status">Loading publication…</p></div>
-<aside aria-label="Publication overview"><svg viewBox="0 0 300 138" aria-hidden="true" id="art"></svg><div id="stats"></div></aside>
+<div><small id="edition"></small><h1 id="title">Living Research</h1><p id="summary" role="status">Loading publication…</p><div class="actions"><a href="#evidence">Explore evidence ↓</a><button id="sample" hidden>Preview a brief ↗</button></div></div>
+<aside aria-label="Publication overview"><div id="spotlight" hidden></div><svg viewBox="0 0 300 138" aria-hidden="true" id="art"></svg><div id="stats"></div></aside>
 </section>
-<p id="notice"></p>
+
 <section id="feature" hidden></section>
+<p id="notice"></p>
 <div class="layout">
 <section id="evidence" hidden>
 <h2>Explore evidence</h2>
@@ -30,7 +31,7 @@
 <details><summary>Preview Markdown</summary><pre id="preview"></pre></details>
 <button id="copy">Copy for AI ↗</button>
 <div class="bar"><button id="md">Markdown ↓</button><button id="json">JSON ↓</button><button id="html">HTML ↓</button></div>
-<div id="feedback" role="status"></div>
+<div id="feedback" role="status"></div><a id="back" href="#evidence">Back to evidence ↑</a>
 </section>
 </div>
 <footer>Living Research · <span id="version"></span></footer>

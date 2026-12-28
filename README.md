@@ -22,3 +22,7 @@ Example review format for a human decision
 ```
 
 Search and topic filters retain selections across results. Review and content filters also restrict exports. Compact briefs preserve sources, caveats and review status. Standard adds attribution. Full evidence adds review history and project context. Audience selects framing and purpose adds an optional instruction for a downstream assistant. No content is sent automatically. Preview before sharing.
+
+## Featured evidence
+
+The optional headline is only for the landing page. Keep title neutral for filtered briefs. A spotlight references one record by ID. Verify its displayed value, caption and qualification against that record at each revision. The sample preview uses the featured topic in visible results, falling back to the first visible record. Existing selections are preserved.

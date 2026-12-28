@@ -1,9 +1,10 @@
 {
-  "title": "Where ranking research travels",
+  "headline": "From Tampere to Airbnb",
+  "title": "DCG and nDCG in practice",
   "edition": "Research dossier 01 · DCG & nDCG",
-  "version": "0.2",
+  "version": "0.3",
   "demo": false,
-  "summary": "How does a measure developed in information retrieval reach booking platforms, machine learning libraries and AI evaluation? Follow the evidence from ranking decisions to reported outcomes.",
+  "summary": "Kalervo Järvelin and Jaana Kekäläinen developed measures that give more credit to useful results near the top of a list. Follow discounted cumulative gain (DCG) and its normalised form (nDCG) from information retrieval research into everyday tools.",
   "scope": "A purposive selection of public sources. These examples cannot establish global prevalence. Citation labels describe the linked documents only.",
   "records": [
     {
@@ -20,6 +21,14 @@
         {
           "label": "Wang et al. (2013), introduction, p. 26",
           "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2000)",
+          "url": "https://researchportal.tuni.fi/en/publications/ir-evaluation-methods-for-retrieving-highly-relevant-documents/"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2002)",
+          "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
         }
       ],
       "history": [
@@ -41,7 +50,7 @@
       "source": "Airbnb · Predicting Potential Customer Support Needs and Optimizing Search Ranking in a Two-Sided Marketplace, §4.4",
       "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4",
       "limit": "The experiment compared ranking settings. It did not isolate the effect of using DCG to select them. Both percentages describe relative changes.",
-      "attribution": "Indirect · Same study as A01, §4.3 and reference 15.",
+      "attribution": "Indirect · Airbnb cites Wang et al. (2013) for DCG in §4.3. Wang et al. cite Järvelin and Kekäläinen (2000, 2002).",
       "history": [
         {
           "date": "2026-12-28",
@@ -50,7 +59,21 @@
           "note": "Compared the claim with the cited passage. Human assessment pending."
         }
       ],
-      "review": null
+      "review": null,
+      "related": [
+        {
+          "label": "Wang et al. (2013), introduction, p. 26",
+          "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2000)",
+          "url": "https://researchportal.tuni.fi/en/publications/ir-evaluation-methods-for-retrieving-highly-relevant-documents/"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2002)",
+          "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
+        }
+      ]
     },
     {
       "id": "S01",
@@ -104,6 +127,14 @@
         {
           "label": "Wang et al. (2013), introduction, p. 26",
           "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2000)",
+          "url": "https://researchportal.tuni.fi/en/publications/ir-evaluation-methods-for-retrieving-highly-relevant-documents/"
+        },
+        {
+          "label": "Järvelin and Kekäläinen (2002)",
+          "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
         }
       ],
       "limit": "The citation chain cannot establish how the team learned about the method or how common this pattern is.",
@@ -120,7 +151,7 @@
     }
   ],
   "feature": {
-    "heading": "Following the citation trail",
+    "heading": "Who cites whom?",
     "steps": [
       {
         "label": "Airbnb",
@@ -134,9 +165,26 @@
       },
       {
         "label": "Järvelin & Kekäläinen",
-        "caption": "Tampere research · 2000 & 2002"
+        "caption": "University of Tampere",
+        "papers": [
+          {
+            "label": "2000",
+            "url": "https://researchportal.tuni.fi/en/publications/ir-evaluation-methods-for-retrieving-highly-relevant-documents/"
+          },
+          {
+            "label": "2002",
+            "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
+          }
+        ]
       }
     ],
     "note": "The links trace citations. They cannot establish how the engineering team learned about the method."
+  },
+  "spotlight": {
+    "id": "A02",
+    "label": "Airbnb · Online experiment",
+    "value": "3.7%",
+    "caption": "fewer bookings requiring customer support",
+    "note": "Airbnb used DCG to compare ranking settings. The experiment measured the effect of the ranking change, not the independent effect of DCG."
   }
 }

@@ -38,3 +38,11 @@ test('Full evidence retains source checks and indirect references',()=>{
   const {md}=build(pilot,all,{...settings,length:'Full evidence'})
   assert(md.includes('Wang13.pdf')&&md.includes('Source check'))
 })
+test('The featured outcome is tied to a source and can travel alone',()=>{
+  const {id,value}=pilot.spotlight
+  const {md,packet}=build(pilot,new Set([id]),settings)
+  assert.equal(packet.records.length,1)
+  assert(packet.records[0].claim.includes(value))
+  assert(!md.includes('Same study as'))
+  for(const paper of pilot.feature.steps.at(-1).papers) assert(md.includes(paper.url))
+})

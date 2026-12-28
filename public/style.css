@@ -64,3 +64,19 @@ nav select{min-width:0}
 #feature span span,#feature a span{display:block;font:14px Arial;letter-spacing:0;margin-top:6px}
 #feature p{font-size:14px;margin:18px 0 0;color:#485e54}
 @media(max-width:700px){#feature div{grid-template-columns:1fr;gap:18px}#feature div>a:before{content:'↓'}}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.actions a{background:var(--ink);color:white;padding:13px 20px;border-radius:6px;text-decoration:none}
+.actions a:hover{background:#23644d}
+#spotlight{padding:25px 26px;background:#e4eedf;border-top:4px solid #166444}
+#spotlight strong{display:block;font:normal 80px/1 Georgia;letter-spacing:-.06em;margin-top:12px}
+#spotlight h3{margin:4px 0 16px;line-height:1.08;letter-spacing:-.02em}
+#spotlight p{font-size:15px}
+#spotlight span{display:inline-block;font-size:12px;margin-left:12px}
+#stats{padding:12px 0;border-color:var(--line)}
+#feature{margin:0 0 24px}
+#feature div>span a{display:inline-block;margin:8px 16px 0 0;letter-spacing:0}
+#feature div>a span:after{content:" ↗"}
+#feature div>a{overflow-wrap:anywhere}
+#notice.research{background:transparent;padding:0;border:0;color:#485e54;max-width:85ch}
+#back{display:none}
+@media(max-width:850px){#back{display:block;margin-top:18px}}
