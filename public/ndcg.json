@@ -2,10 +2,10 @@
   "headline": "From Tampere to Airbnb",
   "title": "DCG and nDCG in practice",
   "edition": "Research dossier 01 · DCG & nDCG",
-  "version": "0.3",
+  "version": "0.4",
   "demo": false,
   "summary": "Kalervo Järvelin and Jaana Kekäläinen developed measures that give more credit to useful results near the top of a list. Follow discounted cumulative gain (DCG) and its normalised form (nDCG) from information retrieval research into everyday tools.",
-  "scope": "A purposive selection of public sources. These examples cannot establish global prevalence. Citation labels describe the linked documents only.",
+  "scope": "18 selected cases, 21 records. A case may support several claims. The selection cannot establish global prevalence. Citation assessments apply only to the linked sources.",
   "records": [
     {
       "id": "A01",
@@ -39,7 +39,9 @@
           "note": "Compared the claim with the cited passage. Human assessment pending."
         }
       ],
-      "review": null
+      "review": null,
+      "caseId": "airbnb",
+      "attributionStatus": "indirect"
     },
     {
       "id": "A02",
@@ -73,7 +75,9 @@
           "label": "Järvelin and Kekäläinen (2002)",
           "url": "https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/"
         }
-      ]
+      ],
+      "caseId": "airbnb",
+      "attributionStatus": "indirect"
     },
     {
       "id": "S01",
@@ -93,7 +97,9 @@
           "note": "Compared the claim with the cited passage. Human assessment pending."
         }
       ],
-      "review": null
+      "review": null,
+      "caseId": "sklearn",
+      "attributionStatus": "direct"
     },
     {
       "id": "M01",
@@ -113,7 +119,9 @@
           "note": "Compared the claim with the cited passage. Human assessment pending."
         }
       ],
-      "review": null
+      "review": null,
+      "caseId": "foundry",
+      "attributionStatus": "none_found"
     },
     {
       "id": "A03",
@@ -145,6 +153,366 @@
           "actor": "AI assistant",
           "event": "Source check",
           "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null,
+      "caseId": "airbnb",
+      "attributionStatus": "indirect"
+    },
+    {
+      "id": "IG01",
+      "caseId": "instagram-explore",
+      "topic": "Instagram Explore",
+      "kind": "Optimisation",
+      "title": "Teaching a smaller model to shortlist posts",
+      "claim": "Meta describes training a lightweight model to reproduce a more complex ranker’s ordering using an NDCG-based loss. Its shortlist feeds later ranking stages.",
+      "source": "Meta AI · Powered by AI: Instagram’s Explore recommender system, “Preselecting relevant candidates by using model distillation”",
+      "url": "https://ai.meta.com/blog/powered-by-ai-instagrams-explore-recommender-system/",
+      "limit": "This engineering account describes a particular design. It does not quantify the benefit of the loss function or establish the current architecture.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct citation found in the engineering article.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "P01",
+      "caseId": "pinterest-search",
+      "topic": "Pinterest",
+      "kind": "Relevance evaluation",
+      "title": "People judged search feeds more relevant",
+      "claim": "Pinterest compared search feeds with and without its new relevance model in an online A/B experiment. Human relevance judgements yielded a reported 2.18% relative improvement in nDCG@20.",
+      "source": "Pinterest Engineering · Improving Pinterest Search Relevance Using Large Language Models, Online Results, Human Relevance Evaluations",
+      "url": "https://medium.com/pinterest-engineering/improving-pinterest-search-relevance-using-large-language-models-4cd938d4e892",
+      "limit": "The percentage describes a ranking score based on annotations. It does not measure a change in satisfaction, purchases or clicks.",
+      "attributionStatus": "unresolved",
+      "attribution": "The evaluation section links to another paper for details. Its citation path remains unchecked.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "V01",
+      "caseId": "short-video-cwm",
+      "topic": "Short-video recommendation",
+      "kind": "Adoption",
+      "title": "Testing whether video length distorts rankings",
+      "claim": "Zhao and colleagues evaluated their counterfactual watch time model using nDCG@3 and AUC on KuaiRand, WeChat and a commercial dataset. They also tested the model online.",
+      "source": "Zhao et al. · Counteracting Duration Bias in Video Recommendation via Counterfactual Watch Time, §5.1.2 and Table 3",
+      "url": "https://arxiv.org/pdf/2406.07932",
+      "limit": "WeChat and KuaiRand are dataset names here. The paper does not identify either as the commercial platform in the online experiment.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found in the evaluation section or references.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "V02",
+      "caseId": "short-video-cwm",
+      "topic": "Short-video recommendation",
+      "kind": "Outcome",
+      "title": "Viewers watched longer in a one-week experiment",
+      "claim": "In a one-week A/B test on an unnamed commercial platform, the counterfactual watch time model increased mean watch time by 2.9%, valid viewing volume by 2.5% and click-through rate by 0.3% relative to the production baseline. Each arm received 5% of traffic. The authors also used nDCG@3 for offline evaluation.",
+      "source": "Zhao et al. · Counteracting Duration Bias in Video Recommendation via Counterfactual Watch Time, Tables 3 and 5, §5.6",
+      "url": "https://arxiv.org/pdf/2406.07932",
+      "limit": "The intervention was a model change. The study does not isolate nDCG’s contribution. Longer viewing alone cannot establish improved wellbeing.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found in the evaluation section or references.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "AZ01",
+      "caseId": "azure-search",
+      "topic": "Azure AI Search",
+      "kind": "Relevance evaluation",
+      "title": "Comparing hybrid retrieval with reranking",
+      "claim": "On Microsoft’s customer datasets, hybrid retrieval scored 48.4 on the reported 0–100 NDCG@3 scale. Adding semantic reranking raised the score to 60.1, a difference of 11.7 score points.",
+      "source": "Microsoft · Azure AI Search: Outperforming vector search with hybrid retrieval and reranking, Table 1 and §§6.1–6.2",
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+      "limit": "Microsoft used GPT judgements checked against human labels for these customer datasets. The scores do not measure an effect on customers.",
+      "attributionStatus": "tertiary_link",
+      "attribution": "The metrics section links to Wikipedia. No direct foundational citation found on the page.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "MN01",
+      "caseId": "mind",
+      "topic": "Microsoft News · MIND",
+      "kind": "Benchmark",
+      "title": "Comparing recommendations for new and returning readers",
+      "claim": "Wu and colleagues evaluated news recommenders with nDCG@5 and nDCG@10 alongside AUC and MRR. They reported results separately for users present in the training data and users absent from it.",
+      "source": "Wu et al. (2020) · MIND: A Large-scale Dataset for News Recommendation, pp. 3601–3602, Table 3",
+      "url": "https://aclanthology.org/2020.acl-main.331.pdf",
+      "limit": "The split concerns presence in the training sample. It cannot establish how a deployed service affected readership.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found in the metric discussion or reference list.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "EB01",
+      "caseId": "ebnerd",
+      "topic": "Ekstra Bladet",
+      "kind": "Benchmark",
+      "title": "Reporting ranked news recommendations in a public challenge",
+      "claim": "The Danish publisher’s RecSys 2024 challenge leaderboard displays NDCG@5 and NDCG@10 alongside AUC and MRR for submitted recommendation systems.",
+      "source": "Ekstra Bladet · RecSys 2024 Challenge, leaderboard column headings and Best AUC per Team control",
+      "url": "https://recsys.eb.dk/",
+      "limit": "The display establishes reporting of nDCG. It does not show that nDCG determined the winner or guided editorial decisions.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct citation found on the leaderboard page. Linked competition papers require separate assessment.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "CT01",
+      "caseId": "trec-trials",
+      "topic": "TREC Clinical Trials",
+      "kind": "Benchmark",
+      "title": "Giving eligible clinical trials the highest relevance grade",
+      "claim": "In the 2022 TREC Clinical Trials Track, organisers assigned eligible trials a gain of 2, excluded trials 1 and irrelevant trials 0 for NDCG. They reported NDCG@10 among four main evaluation measures.",
+      "source": "Roberts et al. · Overview of the TREC 2022 Clinical Trials Track, p. 6 and Table 4",
+      "url": "https://trec.nist.gov/pubs/trec31/papers/Overview_trials.pdf",
+      "limit": "These scores assess ranked retrieval against judgements. They provide no evidence of recruitment, treatment decisions or clinical outcomes.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found in the track overview.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "FS01",
+      "caseId": "fairsight",
+      "topic": "FairSight",
+      "kind": "Adaptation",
+      "title": "Changing the discount to study group fairness",
+      "claim": "FairSight’s authors discuss nDCG and introduce Group-Fairness DCG. They use a linear discount to reduce the emphasis on the very highest positions when examining a top-k ranking.",
+      "source": "FairSight: Visual Analytics for Fairness in Decision Making, pp. 4–5, equation 8 and reference 7",
+      "url": "https://arxiv.org/pdf/1908.00176",
+      "limit": "This is a methodological adaptation. Counting it as ordinary nDCG use would obscure the change. The paper does not establish a reduction in real-world discrimination.",
+      "attributionStatus": "unresolved",
+      "attribution": "The nDCG discussion cites Busa-Fekete et al. (2012). A further link to the Tampere papers remains unverified.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "MI01",
+      "caseId": "miracl",
+      "topic": "MIRACL",
+      "kind": "Benchmark",
+      "title": "Testing search across languages",
+      "claim": "MIRACL’s authors paired nDCG@10 with Recall@100 to compare retrieval models on development queries in languages including Bengali, Finnish and Hindi.",
+      "source": "Making a MIRACL: Multilingual Information Retrieval Across a Continuum of Languages, Table 2 and accompanying discussion",
+      "url": "https://arxiv.org/pdf/2210.09984",
+      "limit": "The language breakdown describes benchmark coverage. It cannot establish national adoption or equal access to search services.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found in the paper.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "BE01",
+      "caseId": "beir",
+      "topic": "BEIR",
+      "kind": "Benchmark",
+      "title": "Using a common yardstick across retrieval tasks",
+      "claim": "BEIR’s authors selected nDCG@10 across datasets because it accommodates both binary and graded relevance judgements. They used the TREC evaluation software through its Python interface.",
+      "source": "Thakur et al. · BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models, p. 5, Table 2 and reference 71",
+      "url": "https://arxiv.org/pdf/2104.08663",
+      "limit": "A common cutoff supports comparison within the benchmark. Scores still depend on the relevance judgements available for each dataset.",
+      "attributionStatus": "unresolved",
+      "attribution": "Reference 71 points to Wang et al. (2013) for the metric’s theory. Its author list and title differ from the COLT proceedings entry. The precise version remains unresolved.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null,
+      "related": [
+        {
+          "label": "COLT proceedings entry for comparison",
+          "url": "https://proceedings.mlr.press/v30/Wang13.html"
+        }
+      ]
+    },
+    {
+      "id": "NT01",
+      "caseId": "ntcireval",
+      "topic": "NTCIREVAL",
+      "kind": "Software",
+      "title": "Supporting shared evaluation in Japan’s NTCIR project",
+      "claim": "Tetsuya Sakai’s NTCIREVAL toolkit lists nDCG as a supported measure. The project describes uses of the toolkit for NTCIR and TREC retrieval evaluation.",
+      "source": "National Institute of Informatics · NTCIREVAL by Tetsuya Sakai, list of supported metrics",
+      "url": "https://research.nii.ac.jp/ntcir/tools/ntcireval-en.html",
+      "limit": "The feature list provides no count of runs using nDCG and does not establish its use in every listed track.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found on the English tool page.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "XG01",
+      "caseId": "xgboost",
+      "topic": "XGBoost",
+      "kind": "Optimisation",
+      "title": "Using nDCG to guide model training",
+      "claim": "XGBoost’s learning-to-rank tutorial describes rank:ndcg as its default ranking objective. The LambdaMART implementation uses a surrogate gradient derived from nDCG to train ranking models.",
+      "source": "XGBoost · Learning to Rank, introductory discussion of LambdaMART and rank:ndcg",
+      "url": "https://xgboost.readthedocs.io/en/stable/tutorials/learning_to_rank.html",
+      "limit": "The default applies to the ranking interface. It does not imply that every XGBoost model optimises ranking quality.",
+      "attributionStatus": "unresolved",
+      "attribution": "The tutorial describes the LambdaMART lineage. A citation path to the foundational metric papers has not been established here.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "AP01",
+      "caseId": "amazon-personalize",
+      "topic": "Amazon Personalize",
+      "kind": "Software",
+      "title": "Evaluating which recommendations appear first",
+      "claim": "Amazon Personalize reports NDCG at cutoffs of 5, 10 and 25 for evaluating how a solution version orders recommendations for items or actions.",
+      "source": "AWS · Evaluating an Amazon Personalize solution version with metrics, NDCG at K",
+      "url": "https://docs.aws.amazon.com/personalize/latest/dg/working-with-training-metrics.html",
+      "limit": "This documents a service capability. It does not show that Amazon’s retail site or a specific customer selected a model using these results.",
+      "attributionStatus": "none_found",
+      "attribution": "No direct foundational citation found on the evaluation page.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "GC01",
+      "caseId": "google-cloud-search",
+      "topic": "Google Cloud",
+      "kind": "Software",
+      "title": "Separating document and page rankings",
+      "claim": "Google Cloud’s search evaluation guide distinguishes docNdcg from pageNdcg, enabling teams to inspect rankings at the document and page levels against target results for sample queries.",
+      "source": "Google Cloud · Evaluate search quality, evaluation results fields docNdcg and pageNdcg",
+      "url": "https://docs.cloud.google.com/generative-ai-app-builder/docs/evaluate-search-quality",
+      "limit": "The documented fields describe evaluation functionality. A change in the quality of generated answers would require separate evidence.",
+      "attributionStatus": "tertiary_link",
+      "attribution": "The metric definition links to Wikipedia. No direct foundational citation found on the page.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "ES01",
+      "caseId": "elasticsearch",
+      "topic": "Elasticsearch",
+      "kind": "Software",
+      "title": "Making normalisation an explicit choice",
+      "claim": "Elasticsearch’s ranking evaluation API accepts graded judgements for typical queries. Its DCG metric can return normalised DCG when the caller sets normalize to true.",
+      "source": "Elastic · Elasticsearch Guide 8.19, Ranking evaluation API, Discounted cumulative gain and normalize parameter",
+      "url": "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/search-rank-eval.html",
+      "limit": "A configurable metric in this version provides no estimate of how often operators select it.",
+      "attributionStatus": "tertiary_link",
+      "attribution": "The DCG and normalisation explanations link to Wikipedia. No direct foundational citation found on the page.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Checked the referenced passage and recorded the scope of the evidence. Human review pending."
         }
       ],
       "review": null

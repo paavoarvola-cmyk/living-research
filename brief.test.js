@@ -30,7 +30,7 @@ test('Review filter applies to existing selections',()=>{
 })
 test('Content and explicit selections restrict the brief',()=>{
   const result=build(pilot,all,{...settings,kind:'Outcome'})
-  assert.deepEqual(result.packet.records.map(r=>r.id),['A02'])
+  assert.deepEqual(result.packet.records.map(r=>r.id),['A02','V02'])
   assert(!result.md.includes('scikit-learn'))
   assert(!build(pilot,new Set(['S01']),settings).md.includes('Airbnb'))
 })
@@ -45,4 +45,19 @@ test('The featured outcome is tied to a source and can travel alone',()=>{
   assert(packet.records[0].claim.includes(value))
   assert(!md.includes('Same study as'))
   for(const paper of pilot.feature.steps.at(-1).papers) assert(md.includes(paper.url))
+})
+test('Dossier keeps distinct cases separate from individual claims',()=>{
+  const cases=new Set(pilot.records.map(r=>r.caseId))
+  assert.equal(all.size,pilot.records.length)
+  assert.equal(cases.size,18)
+  assert(pilot.scope.includes(cases.size+' selected cases, '+all.size+' records'))
+  for (const r of pilot.records) {
+    assert(r.caseId && r.attributionStatus && r.attribution && r.limit && r.history.length)
+    assert.equal(new URL(r.url).protocol,'https:')
+    const {packet,md}=build(pilot,new Set([r.id]),settings)
+    assert.equal(packet.records.length,1)
+    assert.equal(packet.records[0].caseId,r.caseId)
+    assert.equal(packet.records[0].attributionStatus,r.attributionStatus)
+    assert(md.includes(r.url)&&md.includes(r.attribution))
+  }
 })

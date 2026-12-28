@@ -26,3 +26,11 @@ Search and topic filters retain selections across results. Review and content fi
 ## Featured evidence
 
 The optional headline is only for the landing page. Keep title neutral for filtered briefs. A spotlight references one record by ID. Verify its displayed value, caption and qualification against that record at each revision. The sample preview uses the featured topic in visible results, falling back to the first visible record. Existing selections are preserved.
+
+## nDCG collection 0.4
+
+The unit counted by caseId is a distinct application, benchmark, implementation or adaptation. Several records can describe one case. Airbnb has three and the short-video experiment has two. Distinct cases need not represent independent organisations. The sample is purposive and includes research and software as well as deployed systems.
+
+In this collection Outcome denotes a reported change in operational or behavioural measures. Relevance evaluation covers scores against relevance judgements. Optimisation, Software, Benchmark and Adaptation identify specific roles. None of these labels alone establishes a societal benefit. The broader Adoption label remains available when documenting a workflow.
+
+Attribution status is scoped to the named source. Direct and indirect denote a foundational reference or a traced citation chain. The value none_found describes a search of the indicated text, tertiary_link marks a reference to a general resource, and unresolved leaves an intervening citation or version open. These preliminary codes must not be used to estimate citation rates. Human approval is separate.

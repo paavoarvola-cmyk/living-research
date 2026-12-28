@@ -15,8 +15,8 @@ export function build(p,chosen,settings) {
   const {kind,length,audience,task}=settings
   const [heading,caution,intro]=angles[audience]
   const records=p.records.filter(r=>chosen.has(r.id)&&(!settings.review||settings.review===(r.review?.status??'pending'))&&(!kind||r.kind===kind)).map(r=>{
-    const {id,title,topic,kind,claim,source,url,limit,review,history,attribution,related}=r
-    return {id,title,topic,kind,claim,source,url,limit,review,reviewStatus:status(r),related,
+    const {id,caseId,attributionStatus,title,topic,kind,claim,source,url,limit,review,history,attribution,related}=r
+    return {id,caseId,attributionStatus,title,topic,kind,claim,source,url,limit,review,reviewStatus:status(r),related,
       attribution:length==='Compact'?undefined:attribution,
       history:length==='Full evidence'?history:undefined}
   })
