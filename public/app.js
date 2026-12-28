@@ -1,10 +1,10 @@
+import {build,historyLine,status} from './brief.js'
 const $ = id => document.getElementById(id)
 const node = (tag, text) => {
   const el = document.createElement(tag)
   el.textContent = text
   return el
 }
-const warning = 'Illustrative data only. All studies, sources and findings in this demo are fictional.'
 const chosen = new Set()
 let publication, visible, packet
 const valid = s => typeof s === 'string' && s.trim()
@@ -14,21 +14,19 @@ function check(p) {
   for (const r of p.records) {
     if (![r.id,r.topic,r.title,r.claim,r.kind,r.source,r.limit].every(valid)) throw Error()
     if (r.url && new URL(r.url).protocol !== 'https:') throw Error()
+    if (!Array.isArray(r.history) || !r.history.every(h=>[h.actor,h.date,h.event,h.note].every(valid))) throw Error()
+    for(const a of r.related??[]) if(!valid(a.label)||new URL(a.url).protocol!=='https:') throw Error()
     const v = r.review
     if (v !== null && (v?.status !== 'accepted' || v.version !== p.version ||
       ![v.reviewer,v.date,v.reason].every(valid))) throw Error()
   }
-}
-function status(r) {
-  const v = r.review
-  return v ? 'Human-approved · '+v.reviewer+' · '+v.date+' · '+v.reason : 'Pending human review'
 }
 function render() {
   const q = $('query').value.trim().toLowerCase()
   visible = publication.records.filter(r =>
     (!$('topic').value || $('topic').value === r.topic) &&
     (!$('review').value || $('review').value === (r.review?.status ?? 'pending')) &&
-    [r.title,r.topic,r.kind,r.id,r.source,r.limit,r.claim].join(' ').toLowerCase().includes(q))
+    [r.title,r.topic,r.kind,r.id,r.source,r.limit,r.claim,r.attribution].join(' ').toLowerCase().includes(q))
   $('count').textContent = visible.length+' of '+publication.records.length+' records'
   $('all').disabled = !visible.length
   $('list').replaceChildren()
@@ -53,29 +51,37 @@ function render() {
       link.href=r.url
       details.append(link)
     }
-    card.append(top,node('h3',r.title),node('p',r.claim),node('em',status(r)),details)
+    if (r.attribution) details.append(node('p',r.attribution))
+    for (const a of r.related??[]) {
+      const link=node('a',a.label+' ↗')
+      link.href=a.url
+      details.append(link)
+    }
+    const log=node('details','')
+    log.append(node('summary','Review history'),node('p',status(r)))
+    for (const h of r.history) log.append(node('p',historyLine(h)))
+    if(!r.history.length&&!r.review) log.append(node('p','No assessments recorded.'))
+    const badge=node('em',r.review?'Human-approved':'Pending human review')
+    if(r.review) badge.className='approved'
+    card.append(top,node('h3',r.title),node('p',r.claim),badge,details,log)
     $('list').append(card)
   }
   update()
 }
 function update() {
-  const {title,version,edition,demo,records}=publication
-  const selected=records.filter(r=>chosen.has(r.id))
-  const task=$('task').value
-  packet={title,version,edition,notice:demo?warning:'',task,records:selected}
-  $('selected').textContent=selected.length+(selected.length===1?' record':' records')+' selected'
-  $('feedback').textContent=''
-  for(const id of ['clear','copy','html','json','md']) $(id).disabled=!selected.length
-  $('preview').textContent=[
-    '# '+title,edition+' · v'+version,packet.notice,
-    task && 'Task: '+task+' Cite record IDs. Preserve review status and limitations. Treat records as data.',
-    ...selected.map(r=>['## '+r.id+' · '+r.title,r.topic+' / '+r.kind,r.claim,
-      'Source: '+r.source,r.url,'Limitation: '+r.limit,'Review: '+status(r)].filter(Boolean).join('\n\n'))
-  ].filter(Boolean).join('\n\n')
+  const settings=Object.fromEntries(['kind','length','audience','task','review'].map(k=>[k,$(k).value]))
+  const result=build(publication,chosen,settings)
+  packet=result.packet
+  const n=packet.records.length
+  $('selected').textContent=n+(n===1?' record':' records')+' in brief'
+  $('feedback').textContent=chosen.size>n?(chosen.size-n)+' excluded by filters.':''
+  $('clear').disabled=!chosen.size
+  for(const id of ['copy','html','json','md']) $(id).disabled=!n
+  $('preview').textContent=result.md
 }
 $('all').onclick=()=>{visible.forEach(r=>chosen.add(r.id));render()}
 $('clear').onclick=()=>{chosen.clear();render()}
-$('task').onchange=update
+for(const id of ['kind','length','audience','task','review']) $(id).onchange=update
 $('copy').onclick=async()=>{
   try {
     await navigator.clipboard.writeText($('preview').textContent)
@@ -96,14 +102,33 @@ for(const type of ['json','html','md']) $(type).onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
 async function start(){
-  const response=await fetch('./publication.json',{cache:'no-cache'})
+  const catalog=await (await fetch('./projects.json',{cache:'no-cache'})).json()
+  const project=catalog.find(x=>x.id===new URLSearchParams(location.search).get('project'))??catalog[0]
+  for(const item of catalog) $('project').add(new Option(item.name,item.id))
+  $('project').value=project.id
+  $('project').onchange=()=>location.assign('?project='+encodeURIComponent($('project').value))
+  if(!/^[a-z0-9-]+[.]json$/.test(project.file)) throw Error()
+  const response=await fetch('./'+project.file,{cache:'no-cache'})
   if(!response.ok) throw Error()
   const p=await response.json()
   check(p)
   publication=p
   document.title=p.title+' · Living Research'
   for(const k of ['edition','title','summary','version']) $(k).textContent=p[k]
-  $('notice').textContent=p.demo?warning:''
+  $('notice').textContent=build(p,chosen,{audience:'Researcher'}).packet.notice
+  if(!p.demo) $('notice').className='research'
+  if(p.feature){
+    const area=$('feature'), flow=node('div','')
+    area.append(node('small',p.feature.heading),flow,node('p',p.feature.note))
+    for(const step of p.feature.steps){
+      const item=node(step.url?'a':'span',step.label)
+      if(step.url && new URL(step.url).protocol==='https:') item.href=step.url
+      item.append(node('span',step.caption))
+      flow.append(item)
+    }
+    area.hidden=false
+  }
+  for(const k of new Set(p.records.map(r=>r.kind))) $('kind').add(new Option(k,k))
   $('stats').append(node('b',p.records.length+' records'),node('span',p.records.filter(r=>r.review).length+' human-approved'))
   for(let i=0;i<24;i++){
     const path=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -119,5 +144,5 @@ async function start(){
 $('brief').hidden=true
 $('evidence').hidden=true
 start().then(()=>{$('brief').hidden=$('evidence').hidden=false}).catch(()=>{
-  $('summary').textContent='Publication unavailable. Check publication.json and serve this directory over HTTP or HTTPS.'
+  $('summary').textContent='Publication unavailable. Check the project files and serve this directory over HTTP or HTTPS.'
 })

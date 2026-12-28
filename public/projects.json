@@ -1,0 +1,4 @@
+[
+  {"id":"ndcg","name":"nDCG impact","file":"ndcg.json"},
+  {"id":"library","name":"Digital library · demo","file":"publication.json"}
+]

@@ -1,0 +1,142 @@
+{
+  "title": "Where ranking research travels",
+  "edition": "Research dossier 01 · DCG & nDCG",
+  "version": "0.2",
+  "demo": false,
+  "summary": "How does a measure developed in information retrieval reach booking platforms, machine learning libraries and AI evaluation? Follow the evidence from ranking decisions to reported outcomes.",
+  "scope": "A purposive selection of public sources. These examples cannot establish global prevalence. Citation labels describe the linked documents only.",
+  "records": [
+    {
+      "id": "A01",
+      "topic": "Airbnb",
+      "kind": "Adoption",
+      "title": "Choosing a ranking setting",
+      "claim": "Airbnb used two normalised DCG measures to balance the ranking of booked homes against the predicted likelihood of a booking without a customer support need. The offline comparison informed the choice of settings for online testing.",
+      "source": "Airbnb · Predicting Potential Customer Support Needs and Optimizing Search Ranking in a Two-Sided Marketplace, §4.3, fig. 3 and reference 15",
+      "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4",
+      "limit": "The two measures capture different objectives. Their offline scores do not quantify customer benefit.",
+      "attribution": "Indirect · Airbnb cites Wang et al. (2013) for DCG. Wang et al. cite Järvelin and Kekäläinen (2000, 2002) when introducing nDCG.",
+      "related": [
+        {
+          "label": "Wang et al. (2013), introduction, p. 26",
+          "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "A02",
+      "topic": "Airbnb",
+      "kind": "Outcome",
+      "title": "Fewer bookings needed support",
+      "claim": "Airbnb reports 3.7% fewer bookings needing customer support and 2.7% fewer host cancellations with the ranking setting it launched. The authors report no adverse effect on booking conversion.",
+      "source": "Airbnb · Predicting Potential Customer Support Needs and Optimizing Search Ranking in a Two-Sided Marketplace, §4.4",
+      "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4",
+      "limit": "The experiment compared ranking settings. It did not isolate the effect of using DCG to select them. Both percentages describe relative changes.",
+      "attribution": "Indirect · Same study as A01, §4.3 and reference 15.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "S01",
+      "topic": "scikit-learn",
+      "kind": "Adoption",
+      "title": "A metric available in a single function",
+      "claim": "The scikit-learn library offers ndcg_score to assess the order of predictions against graded relevance. Users can restrict the calculation to the first k results.",
+      "source": "scikit-learn · ndcg_score, parameters, examples and references",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+      "limit": "The API documents availability. It supplies no usage counts or evidence of downstream benefits.",
+      "attribution": "Direct · The reference list includes Järvelin and Kekäläinen (2002).",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "M01",
+      "topic": "Microsoft Foundry",
+      "kind": "Adoption",
+      "title": "Inspecting retrieval in generative AI",
+      "claim": "Microsoft Foundry lists NDCG among the measures its Document Retrieval evaluator computes against relevance labels for retrieval-augmented generation.",
+      "source": "Microsoft Learn · RAG evaluators, Document Retrieval, Search NDCG row",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators?view=foundry",
+      "limit": "Retrieval quality alone cannot establish answer accuracy or an improvement for users.",
+      "attribution": "No foundational citation found on the inspected documentation page. Other documentation may provide attribution.",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "A03",
+      "topic": "Airbnb",
+      "kind": "Interpretation",
+      "title": "A contribution that direct citations can miss",
+      "claim": "A search limited to direct references to Järvelin and Kekäläinen would miss this use of DCG. Following Airbnb’s methodological reference reveals a bibliographic connection to the original research.",
+      "source": "Airbnb · §4.3 and references, especially item 15",
+      "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4",
+      "related": [
+        {
+          "label": "Wang et al. (2013), introduction, p. 26",
+          "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+        }
+      ],
+      "limit": "The citation chain cannot establish how the team learned about the method or how common this pattern is.",
+      "attribution": "Indirect · Airbnb → Wang et al. (2013) → Järvelin and Kekäläinen (2000, 2002).",
+      "history": [
+        {
+          "date": "2026-12-28",
+          "actor": "AI assistant",
+          "event": "Source check",
+          "note": "Compared the claim with the cited passage. Human assessment pending."
+        }
+      ],
+      "review": null
+    }
+  ],
+  "feature": {
+    "heading": "Following the citation trail",
+    "steps": [
+      {
+        "label": "Airbnb",
+        "caption": "Ranking decision · §4.3",
+        "url": "https://airbnb.tech/media/files/Predicting-Potential-Customer-Support-Needs-and-OptimizingSearch-Ranking.pdf#page=4"
+      },
+      {
+        "label": "Wang et al.",
+        "caption": "Theoretical analysis · 2013",
+        "url": "https://proceedings.mlr.press/v30/Wang13.pdf#page=2"
+      },
+      {
+        "label": "Järvelin & Kekäläinen",
+        "caption": "Tampere research · 2000 & 2002"
+      }
+    ],
+    "note": "The links trace citations. They cannot establish how the engineering team learned about the method."
+  }
+}

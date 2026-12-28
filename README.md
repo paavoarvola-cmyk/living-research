@@ -1,25 +1,24 @@
 # Living Research
 
-A static research publication prototype. Browse evidence, filter by topic and intellectual review, and assemble a portable brief for readers or conversational AI. All generation runs locally in the browser. The demo uses fictional studies.
+A static publication platform for exploring evidence and carrying sources, limitations and human review decisions into reusable briefs. No analytics, AI calls, API keys, build step or database.
 
-## Hosting
+## Serving the site
 
-Copy **only the contents of public/** into an empty web directory. Serve index.html with relative assets over HTTPS. Subdirectories work. No PHP, database, build, API key or GitHub token is required. Automatic copying needs a compatible secure browser context. Otherwise use the selected text.
+Serve **public/** over HTTPS, including its JSON files and JavaScript modules. The optional repository root index redirects legacy installations to public/. Keep Git metadata and unpublished data outside the document root. For local preview run `python3 -m http.server 8080 --directory public`. Run `node --test` with Node 20+ for generator tests.
 
-For local preview run `python3 -m http.server 8080 --directory public` and open http://localhost:8080/.
+- `?project=ndcg` opens the research pilot based on a purposive selection of public sources. Five records include three from one study. They are not independent observations of prevalence.
+- `?project=library` opens a fictional catalogue demo. Changing projects resets the selection.
 
-## Publishing a collection
+## Editorial workflow
 
-Replace publication.json using the demo as a template. Everything deployed can be downloaded, including records hidden by filters. Prepare the public subset outside the web root and repository. Never include private data, credentials or internal reviewer notes. Use plain text and trusted editorial content. A source URL is optional and must be absolute HTTPS.
+Register each public JSON file in public/projects.json using a unique ID, display name and local filename. Use the existing files as examples. Each record describes one claim. Give it a stable ID, kind, topic, title, source with locator, limitation, history array and review. Use HTTPS source URLs. Include an optional feature with linked steps to show a citation trail. Treat all editorial input as public, including records hidden by filters.
 
-Use a unique record ID, cite a source with a precise locator, and state limits. Keep demo true for simulations. Review applies to the individual claim in that version. Use null for pending. Only enter an explicit human decision with permission to publish the reviewer identifier.
+Record AI checks as dated history events with actor, event and note. Keep review null until a researcher explicitly accepts the claim in its current form. Preserve previous decisions in history. After editing a publication, bump its version, re-confirm decisions for that version or reset review to null. A version mismatch prevents display. This is an editorial display, not an authentication system. Only include approved public reviewer details.
 
-Example format for an accepted review (illustrative only)
+Example review format for a human decision
 
 ```json
-{"status":"accepted","reviewer":"public reviewer ID","date":"2026-12-28","version":"0.1","reason":"Scope and interpretation checked against the cited passage."}
+{"status":"accepted","reviewer":"public reviewer ID","date":"2026-12-28","version":"0.2","reason":"Scope and interpretation checked against the cited passage."}
 ```
 
-Bump the publication version after edits. Reconfirm approvals for that version or revert to null. Mismatched approvals block rendering. This prototype displays editorial decisions and does not authenticate reviewers or manage review history.
-
-Selections persist across filters until cleared or the page reloads. Preview before sharing. Only selected evidence is exported. There is no automatic upload to an AI service.
+Search and topic filters retain selections across results. Review and content filters also restrict exports. Compact briefs preserve sources, caveats and review status. Standard adds attribution. Full evidence adds review history and project context. Audience selects framing and purpose adds an optional instruction for a downstream assistant. No content is sent automatically. Preview before sharing.
