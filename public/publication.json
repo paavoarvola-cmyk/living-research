@@ -1,0 +1,12 @@
+{
+  "title": "Finding books in a digital library",
+  "edition": "Demo collection · Information retrieval",
+  "version": "0.1",
+  "demo": true,
+  "summary": "How do search features shape what readers find? Explore three illustrative studies and build a brief that keeps each finding connected to its source.",
+  "records": [
+    {"id":"D01","topic":"Discovery","title":"Suggestions for misspelled titles","claim":"In the simulated catalogue, spelling suggestions helped readers find more of the requested titles.","kind":"Observation","source":"Fictional catalogue trial A, table 1","limit":"The trial covers known titles only.","review":null},
+    {"id":"D02","topic":"Ranking","title":"A stronger ranking score","claim":"The revised ranking improved nDCG@10 in the simulated test collection.","kind":"Observation","source":"Fictional ranking benchmark B, section 2","limit":"No reader behaviour was measured.","review":null},
+    {"id":"D03","topic":"Discovery","title":"Why readers chose related books","claim":"Subject labels may explain why readers explored related titles in the simulated sessions.","kind":"Hypothesis","source":"Fictional session study C, discussion","limit":"Display position could also explain the pattern.","review":null}
+  ]
+}
